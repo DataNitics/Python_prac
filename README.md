@@ -5,6 +5,7 @@ A small Python tool that loads sample registration data from JSON, filters out e
 ## Project Structure
 
 - `main.py` — main entry point that loads input, processes rows, calls the API, and writes `output.json`
+- `registration_tool.ipynb` — Jupyter Notebook walkthrough of the same workflow (mock mode)
 - `processor.py` — filters valid registrations and shapes the payload (`name`, `topic`)
 - `api_client.py` — fetches data from `https://httpbin.org/get` using `requests`
 - `sample_input.json` — share-safe sample input data (`@example.com` emails)
