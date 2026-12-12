@@ -4,10 +4,10 @@ A small Python tool that loads sample registration data from JSON, filters out e
 
 ## Project Structure
 
-- `main.py` — main entry point that loads input, processes rows, calls the API, and writes `output.json`
-- `registration_tool.ipynb` — Jupyter Notebook walkthrough of the same workflow (mock mode)
-- `processor.py` — filters valid registrations and shapes the payload (`name`, `topic`)
-- `api_client.py` — fetches data from `https://httpbin.org/get` using `requests`
+- `src/main.py` — main entry point that loads input, processes rows, calls the API, and writes `output.json`
+- `src/processor.py` — filters valid registrations and shapes the payload (`name`, `topic`)
+- `src/api_client.py` — fetches data from `https://httpbin.org/get` using `requests`
+- `notebooks/registration_tool.ipynb` — Jupyter Notebook walkthrough of the same workflow (mock mode)
 - `sample_input.json` — share-safe sample input data (`@example.com` emails)
 - `sample_input/registrations.json` — same share-safe sample input in a subfolder
 - `requirements.txt` — pip dependencies (`requests` and its sub-dependencies)
@@ -40,7 +40,7 @@ With the virtual environment activated:
 ### Mock mode (no API key or network needed)
 
 ```powershell
-python main.py --input sample_input.json --output output/result.json --mock
+python src/main.py --input sample_input.json --output output/result.json --mock
 ```
 
 ### Live mode
@@ -50,7 +50,7 @@ If your API requires a key, copy `.env.example` to `.env` (already ignored by Gi
 ```powershell
 Copy-Item .env.example .env
 $env:API_KEY = "put_your_key_here"
-python main.py
+python src/main.py
 ```
 
 Both modes print a summary plus the JSON result in the terminal and write the output file.
