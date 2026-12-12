@@ -7,7 +7,8 @@ A small Python tool that loads sample registration data from JSON, filters out e
 - `main.py` — main entry point that loads input, processes rows, calls the API, and writes `output.json`
 - `processor.py` — filters valid registrations and shapes the payload (`name`, `topic`)
 - `api_client.py` — fetches data from `https://httpbin.org/get` using `requests`
-- `sample_input/registrations.json` — share-safe sample input data (`@example.com` emails)
+- `sample_input.json` — share-safe sample input data (`@example.com` emails)
+- `sample_input/registrations.json` — same share-safe sample input in a subfolder
 - `requirements.txt` — pip dependencies (`requests` and its sub-dependencies)
 - `output.json` — generated output file
 
@@ -38,7 +39,7 @@ With the virtual environment activated:
 ### Mock mode (no API key or network needed)
 
 ```powershell
-python main.py --input sample_input/registrations.json --output output/result.json --mock
+python main.py --input sample_input.json --output output/result.json --mock
 ```
 
 ### Live mode
@@ -52,3 +53,47 @@ python main.py
 ```
 
 Both modes print a summary plus the JSON result in the terminal and write the output file.
+
+## Expected Output
+
+Running in mock mode prints:
+
+```text
+Processed 5 registrations -> 3 valid (mock mode).
+Saved result to output\result.json
+```
+
+And writes `output/result.json`:
+
+```json
+{
+  "mode": "mock",
+  "valid_count": 3,
+  "registrations": [
+    {
+      "name": "Aarav Sharma",
+      "topic": "AI Agents"
+    },
+    {
+      "name": "Rohan Gupta",
+      "topic": "Cloud Deployment"
+    },
+    {
+      "name": "Kabir Nair",
+      "topic": "Open Innovation"
+    }
+  ],
+  "api_echo": {
+    "url": "https://httpbin.org/get (mock)",
+    "args": {
+      "event": "Solo Leveling Hackathon",
+      "valid_count": "3"
+    }
+  }
+}
+```
+
+## API / Mock API Note
+
+- **Mock mode (`--mock`)**: Returns a local sample response with no network call and no `API_KEY` required, so reviewers can run and verify the project offline.
+- **Live mode (default)**: Sends a GET request to `https://httpbin.org/get` with query params and a 10-second timeout. If `API_KEY` is set in the environment, it is sent as an `Authorization: Bearer <API_KEY>` header. No keys are committed to this repository (see `.env.example`).
