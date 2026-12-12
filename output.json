@@ -1,0 +1,24 @@
+{
+  "valid_count": 3,
+  "registrations": [
+    {
+      "name": "Aarav Sharma",
+      "topic": "AI Agents"
+    },
+    {
+      "name": "Rohan Gupta",
+      "topic": "Cloud Deployment"
+    },
+    {
+      "name": "Kabir Nair",
+      "topic": "Open Innovation"
+    }
+  ],
+  "api_echo": {
+    "url": "https://httpbin.org/get?event=Solo+Leveling+Hackathon&valid_count=3",
+    "args": {
+      "event": "Solo Leveling Hackathon",
+      "valid_count": "3"
+    }
+  }
+}

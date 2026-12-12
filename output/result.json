@@ -1,0 +1,25 @@
+{
+  "mode": "mock",
+  "valid_count": 3,
+  "registrations": [
+    {
+      "name": "Aarav Sharma",
+      "topic": "AI Agents"
+    },
+    {
+      "name": "Rohan Gupta",
+      "topic": "Cloud Deployment"
+    },
+    {
+      "name": "Kabir Nair",
+      "topic": "Open Innovation"
+    }
+  ],
+  "api_echo": {
+    "url": "https://httpbin.org/get (mock)",
+    "args": {
+      "event": "Solo Leveling Hackathon",
+      "valid_count": "3"
+    }
+  }
+}
